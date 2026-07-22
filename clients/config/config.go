@@ -3,7 +3,6 @@ package config
 import "github.com/parnurzeal/gorequest"
 
 type ClientConfig struct {
-	client       *gorequest.SuperAgent
 	baseURL      string
 	signatureKey string
 }
@@ -18,7 +17,7 @@ type Option func(*ClientConfig)
 
 // Implements IClientConfig methods
 func (c *ClientConfig) Client() *gorequest.SuperAgent {
-	return c.client
+	return gorequest.New().Set("Content-Type", "application/json").Set("Accept", "application/json")
 }
 
 func (c *ClientConfig) BaseURL() string {
@@ -31,9 +30,7 @@ func (c *ClientConfig) SignatureKey() string {
 
 // NewClientConfig creates a new ClientConfig with the provided options
 func NewClientConfig(options ...Option) IClientConfig {
-	clientConfig := &ClientConfig{
-		client: gorequest.New().Set("Content-Type", "application/json").Set("Accept", "application/json"),
-	}
+	clientConfig := &ClientConfig{}
 
 	for _, option := range options {
 		option(clientConfig)

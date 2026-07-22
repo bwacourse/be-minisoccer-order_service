@@ -44,7 +44,7 @@ func (p *PaymentClient) GetPaymentByUUID(ctx context.Context, uuid uuid.UUID) (*
 
 	var response PaymentResponse
 
-	request := p.client.Client().Clone().
+	request := p.client.Client().
 		Set(constants.Authorization, bearerToken).
 		Set(constants.XAPIKey, apiKey).
 		Set(constants.XServiceName, configApp.Config.AppName).
@@ -82,7 +82,7 @@ func (p *PaymentClient) CreatePaymentLink(ctx context.Context, request *dto.Paym
 		return nil, err
 	}
 
-	resp, bodyResp, errs := p.client.Client().Clone().
+	resp, bodyResp, errs := p.client.Client().
 		Post(fmt.Sprintf("%s/api/v1/payment", p.client.BaseURL())).
 		Set(constants.Authorization, bearerToken).
 		Set(constants.XAPIKey, apiKey).

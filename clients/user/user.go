@@ -40,7 +40,7 @@ func (u *UserClient) GetUserByToken(ctx context.Context) (*UserData, error) {
 
 	var response UserResponse
 
-	request := u.client.Client().Clone().
+	request := u.client.Client().
 		Set(constants.Authorization, bearerToken).
 		Set(constants.XAPIKey, apiKey).
 		Set(constants.XServiceName, config2.Config.AppName).

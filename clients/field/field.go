@@ -45,7 +45,7 @@ func (f *FieldClient) GetFieldByUUID(ctx context.Context, uuid uuid.UUID) (*Fiel
 
 	var response FieldResponse
 
-	request := f.client.Client().Clone().
+	request := f.client.Client().
 		Set(constants.Authorization, bearerToken).
 		Set(constants.XAPIKey, apiKey).
 		Set(constants.XServiceName, configApp.Config.AppName).
@@ -80,7 +80,7 @@ func (f *FieldClient) UpdateStatus(request *dto.UpdateFieldScheduleStatusRequest
 		return err
 	}
 
-	resp, bodyResp, errs := f.client.Client().Clone().
+	resp, bodyResp, errs := f.client.Client().
 		Post(fmt.Sprintf("%s/api/v1/field/schedule/status", f.client.BaseURL())).
 		Set(constants.XAPIKey, apiKey).
 		Set(constants.XServiceName, configApp.Config.AppName).
@@ -89,7 +89,7 @@ func (f *FieldClient) UpdateStatus(request *dto.UpdateFieldScheduleStatusRequest
 		End()
 
 	if len(errs) > 0 {
-		return nil, errs[0]
+		return errs[0]
 	}
 
 	var response FieldResponse

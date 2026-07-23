@@ -1,5 +1,7 @@
 package clients
 
+import "github.com/google/uuid"
+
 type UserResponse struct {
 	Code    string   `json:"code"`
 	Status  string   `json:"status"`
@@ -8,10 +10,10 @@ type UserResponse struct {
 }
 
 type UserData struct {
-	UUID        string `json:"uuid"`
-	Name        string `json:"name"`
-	Username    string `json:"username"`
-	Email       string `json:"email"`
-	Role        string `json:"role"`
-	PhoneNumber string `json:"phone_number"`
+	UUID        uuid.UUID `json:"uuid"`
+	Name        string    `json:"name"`
+	Username    string    `json:"username"`
+	Email       string    `json:"email"`
+	Role        string    `json:"role"`
+	PhoneNumber string    `json:"phoneNumber"`
 }

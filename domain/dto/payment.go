@@ -10,7 +10,7 @@ type PaymentRequest struct {
 	OrderID        uuid.UUID      `json:"orderID"`
 	ExpiredAt      time.Time      `json:"expiredAt"`
 	Amount         float64        `json:"amount"`
-	Description    *string        `json:"description"`
+	Description    string         `json:"description"`
 	CustomerDetail CustomerDetail `json:"customerDetail"`
 	ItemDetails    []ItemDetail   `json:"itemDetails"`
 }
@@ -22,8 +22,8 @@ type CustomerDetail struct {
 }
 
 type ItemDetail struct {
-	ID       string  `json:"id"`
-	Name     string  `json:"name"`
-	Amount   float64 `json:"amount"`
-	Quantity int     `json:"quantity"`
+	ID       uuid.UUID `json:"id"`
+	Name     string    `json:"name"`
+	Amount   float64   `json:"amount"`
+	Quantity int       `json:"quantity"`
 }

@@ -16,6 +16,7 @@ type IRegistryRepository interface {
 	GetOrder() orderRepository.IOrderRepository
 	GetOrderField() orderFieldRepository.IOrderFieldRepository
 	GetOrderHistory() orderHistoryRepository.IOrderHistoryRepository
+	GetTx() *gorm.DB
 }
 
 func NewRegistryRepository(db *gorm.DB) IRegistryRepository {
@@ -37,4 +38,9 @@ func (r *RegistryRepository) GetOrderField() orderFieldRepository.IOrderFieldRep
 // GetOrderHistory implements [IRegistryRepository].
 func (r *RegistryRepository) GetOrderHistory() orderHistoryRepository.IOrderHistoryRepository {
 	return orderHistoryRepository.NewOrderHistoryRepository(r.db)
+}
+
+// GetTx implements [IRegistryRepository].
+func (r *RegistryRepository) GetTx() *gorm.DB {
+	return r.db
 }

@@ -26,7 +26,7 @@ type IOrderRepository interface {
 	FindByUserID(context.Context, string) ([]models.Order, error)
 	FindByUUID(context.Context, string) (*models.Order, error)
 	Create(context.Context, *gorm.DB, *models.Order) (*models.Order, error)
-	Update(context.Context, *gorm.DB, *models.Order, string) error
+	Update(context.Context, *gorm.DB, *models.Order, uuid.UUID) error
 }
 
 func NewOrderRepository(db *gorm.DB) IOrderRepository {
@@ -163,7 +163,7 @@ func (o *OrderRepository) Create(ctx context.Context, tx *gorm.DB, request *mode
 }
 
 // Update implements [IOrderRepository].
-func (o *OrderRepository) Update(ctx context.Context, tx *gorm.DB, request *models.Order, uuid string) error {
+func (o *OrderRepository) Update(ctx context.Context, tx *gorm.DB, request *models.Order, uuid uuid.UUID) error {
 
 	err := tx.WithContext(ctx).Model(&models.Order{}).Where("uuid = ?", uuid).Updates(request).Error
 
